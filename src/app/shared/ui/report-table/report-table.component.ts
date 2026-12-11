@@ -12,7 +12,9 @@ export interface ReportTableColumn {
   /** Queda fija a la derecha al desplazar la tabla (Figma «Fixed»). Solo la última columna. */
   fixed?: boolean;
   /** `link` pinta el valor como enlace y emite `linkClicked` al pulsarlo. */
-  kind?: 'text' | 'link';
+  kind?: 'text' | 'link' | 'icon';
+  /** Ícono de una acción contextual; la celda queda vacía cuando la fila no tiene valor. */
+  actionIcon?: string;
 }
 
 export type ReportTableRow = Record<string, string>;
@@ -133,6 +135,8 @@ interface CeldaCabecera {
                     >
                       {{ fila[columna.key] }}
                     </button>
+                  } @else if (columna.kind === 'icon' && fila[columna.key]) {
+                    <button class="inline-flex size-9 items-center justify-center rounded-siaf-sm hover:bg-[var(--sys-color-bg-states-light-hover)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sys-color-border-states-focus)]" type="button" aria-label="Ver historial de vigencia" (click)="actionClicked.emit({ row: fila, column: columna })"><span class="material-icons text-[22px]">{{ columna.actionIcon ?? 'history' }}</span></button>
                   } @else {
                     {{ fila[columna.key] }}
                   }
@@ -163,6 +167,7 @@ export class ReportTableComponent {
   @Input() emptyMessage = 'No se encontraron resultados con los filtros aplicados.';
 
   @Output() linkClicked = new EventEmitter<{ row: ReportTableRow; column: ReportTableColumn }>();
+  @Output() actionClicked = new EventEmitter<{ row: ReportTableRow; column: ReportTableColumn }>();
 
   /**
    * Columna fija a la derecha: sticky con la sombra de elevación 6 del Figma recortada a su borde izquierdo, para que no
