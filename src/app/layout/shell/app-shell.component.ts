@@ -59,7 +59,7 @@ const RELACION_PERFIL_CREATE_OPTION: CreateDocumentProcessOption = {
     <main class="min-h-screen bg-[var(--sys-color-bg-surfaces-surface-lowest)] text-text">
       <siaf-navbar class="sticky top-0 z-30 block" [initials]="iniciales()" [userName]="currentUser.name" [officeName]="currentUser.office" (menuClicked)="onNavbarMenuClicked()" />
 
-      <aside class="fixed bottom-0 left-0 top-14 z-20 hidden lg:block">
+      <aside class="fixed bottom-0 left-0 top-14 z-20 hidden sm:block">
         <siaf-sidebar
           [navigation]="activeNavigation"
           [buttonHelp]="true"
@@ -116,7 +116,7 @@ const RELACION_PERFIL_CREATE_OPTION: CreateDocumentProcessOption = {
       }
 
       <section
-        class="min-w-0 transition-[padding] duration-200 lg:pl-16"
+        class="min-w-0 transition-[padding] duration-200 sm:pl-16"
         [class.lg:pl-[364px]]="trayMenuOpen"
         [class.lg:pl-[434px]]="processMenuOpen || createDocumentOpen || adminMenuOpen"
       >
