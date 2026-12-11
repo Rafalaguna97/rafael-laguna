@@ -1,0 +1,14 @@
+image: node:24
+
+pages:
+  stage: deploy
+  script:
+    - npm ci
+    - npm run build -- --base-href "/catalogo-relacion-perfil-por-ambito-de-categoria-presupuestaria/"
+    - mkdir public
+    - cp -r dist/taller-ia-siaf-rp/browser/. public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
