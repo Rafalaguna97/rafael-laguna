@@ -3142,7 +3142,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       "siaf-button",
       "siaf-tag"
     ],
-    "sinUso": true
+    "sinUso": false
   },
   {
     "selector": "siaf-create-document",
@@ -5691,6 +5691,13 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         "descripcion": null
       },
       {
+        "nombre": "showMoreAction",
+        "tipo": "boolean",
+        "porDefecto": "true",
+        "requerida": false,
+        "descripcion": "Oculta el menú de más opciones cuando el flujo solo permite abrir filtros."
+      },
+      {
         "nombre": "value",
         "tipo": "string",
         "porDefecto": "''",
@@ -7978,7 +7985,6 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       {
         "token": "--sys-gap-base-sm",
         "via": [
-          "gap-siaf-sm",
           "pl-siaf-sm",
           "py-siaf-sm"
         ]
@@ -7986,6 +7992,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       {
         "token": "--sys-gap-base-xs",
         "via": [
+          "gap-siaf-xs",
           "pr-siaf-xs",
           "py-siaf-xs"
         ]
@@ -8026,7 +8033,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
     "importacion": "@siaf/layout/notifications-panel/notifications-panel.component",
     "archivo": "src/app/layout/notifications-panel/notifications-panel.component.ts",
     "descripcion": "Desplegable de notificaciones que abre la campana del navbar (lista, skeleton, vacío y \"marcar leídas\").\n\nLee y muta el estado compartido de `NotificationsStateService` — la misma fuente del contador de la\ncampana — y no hace HTTP por su cuenta. Al tocar una notificación resuelve la ruta del documento por\ncódigo de tipo (SCC, SCMPC, SRAA, STAA, SCA, CAM) y navega, conservando compatibilidad con el campo\nviejo `solicitud` además del actual `documento`.",
-    "usaSesion": true,
+    "usaSesion": false,
     "proyectaContenido": false,
     "entradas": [
       {
@@ -8051,27 +8058,17 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
     "figma": [],
     "aria": {
       "roles": [
-        "dialog",
-        "status"
+        "dialog"
       ],
       "atributos": [
-        "aria-hidden",
-        "aria-label",
-        "aria-live"
+        "aria-label"
       ]
     },
     "tokens": [
       {
-        "token": "--sys-color-bg-brand-accent",
+        "token": "--sys-color-bg-states-light-hover",
         "via": [
           "var()"
-        ]
-      },
-      {
-        "token": "--sys-color-bg-brand-primary",
-        "via": [
-          "bg-brand-primary",
-          "text-brand-primary"
         ]
       },
       {
@@ -8087,18 +8084,6 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         ]
       },
       {
-        "token": "--sys-color-bg-surfaces-surface-low",
-        "via": [
-          "var()"
-        ]
-      },
-      {
-        "token": "--sys-color-border-states-focus",
-        "via": [
-          "var()"
-        ]
-      },
-      {
         "token": "--sys-color-divider-default",
         "via": [
           "var()"
@@ -8111,47 +8096,15 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         ]
       },
       {
-        "token": "--sys-color-text-neutral-low",
-        "via": [
-          "var()"
-        ]
-      },
-      {
-        "token": "--sys-color-text-neutral-medium",
-        "via": [
-          "var()"
-        ]
-      },
-      {
-        "token": "--sys-gap-base-md",
-        "via": [
-          "gap-siaf-md",
-          "px-siaf-md"
-        ]
-      },
-      {
-        "token": "--sys-gap-base-sm",
-        "via": [
-          "gap-siaf-sm",
-          "py-siaf-sm"
-        ]
-      },
-      {
-        "token": "--sys-gap-base-xl",
-        "via": [
-          "py-siaf-xl"
-        ]
-      },
-      {
-        "token": "--sys-gap-base-xs",
-        "via": [
-          "gap-siaf-xs"
-        ]
-      },
-      {
         "token": "--sys-radius-md",
         "via": [
           "rounded-siaf-md"
+        ]
+      },
+      {
+        "token": "--sys-radius-sm",
+        "via": [
+          "rounded-siaf-sm"
         ]
       },
       {
@@ -8162,8 +8115,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       }
     ],
     "usa": [
-      "[siafFoco]",
-      "siaf-icon"
+      "[siafFoco]"
     ],
     "sinUso": false
   },
@@ -8823,6 +8775,11 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
     ],
     "eventos": [
       {
+        "nombre": "backRequested",
+        "tipo": "void",
+        "descripcion": null
+      },
+      {
         "nombre": "nodeSelected",
         "tipo": "ProcessMenuNode",
         "descripcion": null
@@ -8842,6 +8799,12 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
     },
     "tokens": [
       {
+        "token": "--sys-color-bg-states-light-activated",
+        "via": [
+          "var()"
+        ]
+      },
+      {
         "token": "--sys-color-bg-states-light-hover",
         "via": [
           "var()"
@@ -8849,18 +8812,6 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       },
       {
         "token": "--sys-color-bg-states-light-pressed",
-        "via": [
-          "var()"
-        ]
-      },
-      {
-        "token": "--sys-color-bg-states-light-selected",
-        "via": [
-          "var()"
-        ]
-      },
-      {
-        "token": "--sys-color-bg-surfaces-field",
         "via": [
           "var()"
         ]
@@ -8920,25 +8871,28 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
           "gap-siaf-md",
           "mr-siaf-md",
           "p-siaf-md",
+          "pl-siaf-md",
           "px-siaf-md"
-        ]
-      },
-      {
-        "token": "--sys-gap-base-sm",
-        "via": [
-          "py-siaf-sm"
         ]
       },
       {
         "token": "--sys-gap-base-xs",
         "via": [
-          "pt-siaf-xs"
+          "gap-siaf-xs",
+          "p-siaf-xs",
+          "py-siaf-xs"
         ]
       },
       {
         "token": "--sys-gap-base-xxs",
         "via": [
-          "py-siaf-xxs"
+          "pl-siaf-xxs"
+        ]
+      },
+      {
+        "token": "--sys-radius-md",
+        "via": [
+          "rounded-br-siaf-md"
         ]
       },
       {
@@ -10449,6 +10403,34 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         "descripcion": null
       },
       {
+        "nombre": "advancedFilterApplyLabel",
+        "tipo": "string",
+        "porDefecto": "'Aplicar'",
+        "requerida": false,
+        "descripcion": null
+      },
+      {
+        "nombre": "advancedFilterCancelLabel",
+        "tipo": "string",
+        "porDefecto": "'Cancelar'",
+        "requerida": false,
+        "descripcion": null
+      },
+      {
+        "nombre": "advancedFilterOpen",
+        "tipo": "boolean",
+        "porDefecto": "false",
+        "requerida": false,
+        "descripcion": "Controla si el panel de filtro avanzado está visible."
+      },
+      {
+        "nombre": "advancedFilterTitle",
+        "tipo": "string",
+        "porDefecto": "'Filtrar'",
+        "requerida": false,
+        "descripcion": null
+      },
+      {
         "nombre": "cancelLabel",
         "tipo": "string",
         "porDefecto": "'Cancelar'",
@@ -10596,6 +10578,13 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         "descripcion": "Ids actualmente seleccionados (temporal — todavía no se aplicó)."
       },
       {
+        "nombre": "showAdvancedFilter",
+        "tipo": "boolean",
+        "porDefecto": "false",
+        "requerida": false,
+        "descripcion": "Habilita un panel de filtro avanzado a la derecha del selector."
+      },
+      {
         "nombre": "showRowsPerPage",
         "tipo": "boolean",
         "porDefecto": "true",
@@ -10650,6 +10639,21 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         "nombre": "accepted",
         "tipo": "string[]",
         "descripcion": "Click en Aceptar. Emite los ids seleccionados — el padre decide si cierra."
+      },
+      {
+        "nombre": "advancedFilterApplied",
+        "tipo": "void",
+        "descripcion": null
+      },
+      {
+        "nombre": "advancedFilterCanceled",
+        "tipo": "void",
+        "descripcion": null
+      },
+      {
+        "nombre": "advancedFilterRequested",
+        "tipo": "void",
+        "descripcion": "Se emite desde el ícono Filtrar del buscador."
       },
       {
         "nombre": "closed",
@@ -10734,6 +10738,12 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         ]
       },
       {
+        "token": "--sys-color-divider-strong",
+        "via": [
+          "var()"
+        ]
+      },
+      {
         "token": "--sys-color-text-neutral-high",
         "via": [
           "text-text"
@@ -10761,6 +10771,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
         "token": "--sys-gap-base-md",
         "via": [
           "mt-siaf-md",
+          "pt-siaf-md",
           "px-siaf-md",
           "py-siaf-md"
         ]
@@ -10807,7 +10818,7 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       "siaf-pagination",
       "siaf-table-controls"
     ],
-    "sinUso": true
+    "sinUso": false
   },
   {
     "selector": "siaf-side-nav",
@@ -14382,11 +14393,14 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
     "figma": [],
     "aria": {
       "roles": [
-        "button"
+        "button",
+        "dialog"
       ],
       "atributos": [
         "aria-hidden",
-        "aria-label"
+        "aria-label",
+        "aria-labelledby",
+        "aria-modal"
       ]
     },
     "tokens": [
@@ -14429,6 +14443,12 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
       },
       {
         "token": "--sys-color-border-states-active",
+        "via": [
+          "var()"
+        ]
+      },
+      {
+        "token": "--sys-color-border-states-enabled",
         "via": [
           "var()"
         ]
@@ -14529,10 +14549,15 @@ export const MANIFIESTO_UI_KIT: readonly FichaComponente[] = [
           "rounded-r-siaf-sm",
           "rounded-siaf-sm"
         ]
+      },
+      {
+        "token": "--sys-shadow-lg",
+        "via": [
+          "shadow-siaf-lg"
+        ]
       }
     ],
     "usa": [
-      "[siafTooltip]",
       "siaf-custom-filter",
       "siaf-filter-pill",
       "siaf-flow-status-tag",

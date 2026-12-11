@@ -26,13 +26,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/ui-kit/ui-kit-vista.component').then((m) => m.UiKitVistaComponent)
   },
-  // Enlace público para revisar el catálogo sin iniciar sesión.
+  // Propuesta navegable pública dentro del mismo escritorio (navbar y barra lateral).
   {
-    path: 'propuesta/relacion-perfil-ambito-categoria-presupuestaria',
-    loadComponent: () =>
-      import('./modules/catalogos/relacion-perfil/relacion-perfil-categoria.component').then(
-        (m) => m.RelacionPerfilCategoriaComponent,
-      ),
+    path: 'propuesta',
+    loadComponent: () => import('./layout/shell/app-shell.component').then((m) => m.AppShellComponent),
+    children: [
+      { path: 'finalidades/nueva', loadComponent: () => import('./modules/catalogos/finalidades/finalidad-wizard.component').then((m) => m.FinalidadWizardComponent) },
+      { path: 'finalidades/cambio', loadComponent: () => import('./modules/catalogos/finalidades/cambio-finalidad-referencia.component').then((m) => m.CambioFinalidadReferenciaComponent) },
+      { path: 'relacion-perfil-ambito-categoria-presupuestaria', loadComponent: () => import('./modules/catalogos/relacion-perfil/relacion-perfil-categoria.component').then((m) => m.RelacionPerfilCategoriaComponent) },
+    ],
   },
   {
     path: '',

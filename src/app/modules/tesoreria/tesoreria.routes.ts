@@ -3,6 +3,14 @@ import { Routes } from '@angular/router';
 /** Proceso de ejemplo del taller: Documentos y registros, la solicitud y la consulta. */
 export const TESORERIA_ROUTES: Routes = [
   {
+    path: 'procesos/catalogos/finalidades/nueva',
+    data: { permissions: ['document.read'] },
+    loadComponent: () =>
+      import('../catalogos/finalidades/finalidad-wizard.component').then(
+        (m) => m.FinalidadWizardComponent,
+      ),
+  },
+  {
     path: 'procesos/catalogos/relacion-perfil-ambito-categoria-presupuestaria',
     data: { permissions: ['document.read'] },
     loadComponent: () =>
