@@ -105,7 +105,7 @@ export class RelacionPerfilCategoriaComponent implements OnInit {
   ambitosDisponibles() { return this.ambitos.filter((ambito) => this.edicionVigencia() || ambito.value === this.ambito() || this.ambitoDisponible(ambito.value)); }
   /** Solo las relaciones vigentes reservan categorías; al inactivarse, su ámbito vuelve a estar disponible. */
   ambitoDisponible(ambito: string): boolean { if (!this.procesoCodigo() || !this.rolValor()) return true; const categorias = this.categoriasDe(ambito); return !this.registros().some((registro) => registro.estado === 'Activo' && registro.codigo === this.procesoCodigo() && registro.rol === this.rolValor() && this.categoriasDe(registro.ambito).some((categoria) => categorias.includes(categoria))); }
-  abrirConfirmacion(): void { if (!this.puedeGrabar()) return; const indice = this.buscarRegistroInactivoIgual(); if (indice !== null) { this.indiceReactivacion.set(indice); this.reactivacionAbierta.set(true); return; } this.confirmacionAbierta.set(true); }
+  abrirConfirmacion(): void { if (!this.puedeGrabar()) return; if (!this.edicionVigencia()) { const indice = this.buscarRegistroInactivoIgual(); if (indice !== null) { this.indiceReactivacion.set(indice); this.reactivacionAbierta.set(true); return; } } this.confirmacionAbierta.set(true); }
   cancelarReactivacion(): void { this.reactivacionAbierta.set(false); this.indiceReactivacion.set(null); }
   abrirRegistroParaReactivacion(): void { const indice = this.indiceReactivacion(); if (indice === null) return; this.cancelarReactivacion(); this.editarVigencia(indice); }
   ngOnInit(): void { this.restaurarRegistros(); }
